@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A dashboard for queueing and tracking simulated water service alerts.">
+    <meta name="theme-color" content="#f3f7fa">
+    <title>Waterline | Water Service Alerts</title>
+    <link rel="icon" href="/assets/waterline-icon.png" type="image/png">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/dashboard.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/" aria-label="Waterline home"><span class="brand-icon" aria-hidden="true"></span>Waterline</a>
+        <span class="demo-tag">Delivery simulator</span>
+      </div>
+    </header>
+
+    <main class="wrap" id="main">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="overline">Fictional municipal water utility</p>
+          <h1 id="page-title">Water service alerts</h1>
+          <p>Queue service updates and follow each delivery attempt.</p>
+        </div>
+      </section>
+
+      <section class="activity-summary" aria-label="Latest queue activity">
+        <div class="metric"><span>In queue</span><strong id="count-queued">0</strong></div>
+        <div class="metric"><span>Waiting to retry</span><strong id="count-retry">0</strong></div>
+        <div class="metric"><span>Delivered</span><strong id="count-delivered">0</strong></div>
+        <div class="metric"><span>Failed</span><strong id="count-failed">0</strong></div>
+      </section>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <div class="workspace">
+        <section class="panel compose" aria-labelledby="compose-title">
+          <h2 id="compose-title">New service alert</h2>
+          <p class="muted">Choose a zone and a service update.</p>
+          <form id="alert-form">
+            <label for="zone">Service zone</label>
+            <select id="zone" name="zone" required disabled></select>
+            <label for="kind">Service update</label>
+            <select id="kind" name="kind" required disabled></select>
+            <label for="mode">Simulated delivery</label>
+            <select id="mode" name="mode" required disabled></select>
+            <p class="field-note" id="mode-hint">Fail once to see a retry before delivery.</p>
+            <button class="button primary" id="queue-alert" type="submit" disabled>Queue alert</button>
+          </form>
+        </section>
+
+        <section class="panel queue" id="queue" aria-labelledby="queue-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="queue-title">Job queue</h2>
+              <p class="muted" id="queue-hint">Run the worker to process the next due job.</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="button secondary" id="refresh" aria-label="Refresh job queue">Refresh</button>
+              <button type="button" class="button primary" id="run-worker" disabled>Run next job</button>
+            </div>
+          </div>
+
+          <p id="queue-empty" class="empty">Loading the job queue…</p>
+          <div class="table-scroll" id="job-table-wrap" hidden>
+            <table>
+              <caption class="sr-only">Latest 30 notification jobs</caption>
+              <thead><tr><th scope="col">Service alert</th><th scope="col">Status</th><th scope="col">Attempts</th></tr></thead>
+              <tbody id="job-table"></tbody>
+            </table>
+          </div>
+
+          <section class="job-detail" id="job-detail" aria-labelledby="job-title" hidden>
+            <div class="panel-heading">
+              <div>
+                <p class="overline detail-label">Delivery history</p>
+                <h3 id="job-title" tabindex="-1"></h3>
+              </div>
+              <button type="button" class="button secondary" id="replay">Replay event</button>
+            </div>
+            <dl class="job-facts">
+              <div><dt>Event ID</dt><dd id="event-id"></dd></div>
+              <div><dt>Next retry</dt><dd id="next-retry"></dd></div>
+            </dl>
+            <ol class="timeline" id="timeline"></ol>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer"><div class="wrap footer-inner">
+      <span>Waterline</span><p>Portfolio demo · All service updates and deliveries are simulated.</p>
+    </div></footer>
+  </body>
+</html>

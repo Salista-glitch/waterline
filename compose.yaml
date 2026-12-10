@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: waterline
+      POSTGRES_PASSWORD: waterline_local
+      POSTGRES_DB: waterline
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - waterline_data:/var/lib/postgresql/data
+      - ./scripts/create-test-database.sql:/docker-entrypoint-initdb.d/01-create-test-database.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U waterline -d waterline"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+volumes:
+  waterline_data:
